@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-ml-starter"
+version = "0.1.0"
+description = "Offline reproducible ML reference with native Thirsty-Lang guard"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["thirsty-lang==0.9.25","scikit-learn==1.8.0","numpy==2.3.5","scipy==1.17.0","joblib==1.5.3","threadpoolctl==3.6.0"]
+
+[project.scripts]
+tl-ml = "tl_ml.cli:main"
+
+[tool.setuptools.package-data]
+tl_ml = ["*.thirsty", "*.tarl"]

@@ -1,0 +1,324 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-MLSTARTER-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-ml-starter",
+    "owner": "Thirsty",
+    "title": "Data preprocessing and partitions",
+    "contract": "Train-only scaler; no feature-row overlap; partition sizes/hashes recorded.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "ed713d25e06477fb153cce326948b31260233973",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ML.DETERMINISM",
+        "expected": "Same seed recreates deterministic report.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ML.LEAKAGE",
+        "expected": "Duplicate feature rows refuse and scaler fits only training partition.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MLSTARTER-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-ml-starter",
+    "owner": "Thirsty",
+    "title": "Model training and examples",
+    "contract": "Pinned scikit-learn fits logistic regression, linear regression, decision tree, K-means and small neural net.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "ed713d25e06477fb153cce326948b31260233973",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ML.ESTIMATORS",
+        "expected": "All five models receive real fixture training and return held-out metrics.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MLSTARTER-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-ml-starter",
+    "owner": "Thirsty",
+    "title": "Bounded tuning",
+    "contract": "Select only from up to three predeclared settings, using the validation partition.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "ed713d25e06477fb153cce326948b31260233973",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ML.DETERMINISM",
+        "expected": "Tuning results repeat; metric reported from disjoint test partition.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ML.DENIAL",
+        "expected": "Invalid trial budget is refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MLSTARTER-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-ml-starter",
+    "owner": "Thirsty",
+    "title": "Prediction CLI and local API",
+    "contract": "Actual fitted model runs from CLI and localhost HTTP; each effect is natively governed.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "ed713d25e06477fb153cce326948b31260233973",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ML.CLI",
+        "expected": "Actual native approval precedes CLI predictions.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.ML.API",
+        "expected": "Real localhost POST produces prediction; malformed inputs are rejected.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MLSTARTER-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-ml-starter",
+    "owner": "Thirsty",
+    "title": "Runtime guard",
+    "contract": "Native gate handles separated training and prediction grants; host enforces bounded input.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "ed713d25e06477fb153cce326948b31260233973",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ML.DENIAL",
+        "expected": "Missing grants and broken dataset are refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-MLSTARTER-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-ml-starter",
+    "owner": "Thirsty",
+    "title": "Native asynchronous model training",
+    "contract": "Host numerical fit is synchronous; no native async training runtime or OS memory sandbox claimed.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "ed713d25e06477fb153cce326948b31260233973",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.ML.OPEN",
+        "expected": "Any future native or sandbox feature needs its own implementation and tests.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

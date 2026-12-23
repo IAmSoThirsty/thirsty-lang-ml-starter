@@ -1,0 +1,21 @@
+module ml_guard: governed
+import "thirst::json" as json
+
+glass check(req) {
+    thirsty (req.op == "train" and req.train) {
+        thirsty (req.rows >= 30 and req.rows <= 512 and req.features == 2
+                 and req.trials >= 1 and req.trials <= 3 and req.valid) {
+            return {"allow":true}
+        }
+    }
+    thirsty (req.op == "predict" and req.predict) {
+        thirsty (req.rows >= 1 and req.rows <= 16 and req.features == 2 and req.valid) {
+            return {"allow":true}
+        }
+    }
+    return {"allow":false}
+}
+
+drink mut raw: String
+sip raw
+pour json.stringify(check(json.parse(raw)))

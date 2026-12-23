@@ -1,0 +1,26 @@
+Profile: linux-clean-install
+Host: Linux x86_64 / Python 3.12.16
+Source tag revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+Published wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Frozen corpus SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+PASS PROD.ML.DETERMINISM
+PASS PROD.ML.ESTIMATORS
+PASS PROD.ML.LEAKAGE
+PASS PROD.ML.DENIAL
+PASS PROD.ML.CLI
+PASS PROD.ML.API
+6/6 checks passed.
+
+Verified packaged CLI and pip check.
+Candidate wheel SHA-256: 7c4536fbaae06044a61c5a0b7aee1db1ff370ef234c69a607deccf1cd71b5f01
+
+Reviewed implementation file hashes:
+2da6e856cf8ec8e5b6844f10d63eb2c36b42cec9dbaa6bf3f1da5d27052eee89  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_ml/__init__.py
+94888ea3104099b2607981159fb0e93916a439fdd5cb0757eceb4325ab0d234d  src/tl_ml/cli.py
+37310ee68ad709461201e25ad7055afd11dd3d36ab87bb983b89b34d759a08a5  src/tl_ml/guard.thirsty
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_ml/runner.tarl
+3b97fc02387fbf88a5aec69774a92ffbdaaec8458e80085abea41787b1dc58b9  tests/verify.py
+
+Scope: synthetic tabular fixtures on Linux; scikit-learn supplies model fitting.
